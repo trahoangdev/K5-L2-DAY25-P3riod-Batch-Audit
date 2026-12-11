@@ -47,4 +47,4 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 15:29: tinh chỉnh ngưỡng trong `src/batch_checks.py` (`L-Z` dùng `|median(base_z - ground_z)| > 0,25 m` với `n >= 12`; `L-SIZE` dùng `n >= 15` và `in_table_4_3 < 0,25` hoặc trung vị lệch ngoài Bảng 4.3 `> 5%`; `L-XY` tách nửa `x>=0/x<0` và `y>=0/y<0` để khử lệch hướng tâm LiDAR) vì chạy thử trên 6 lô cho thấy dùng `REF_BASE` gây báo nhầm `lo1/lo4`, tỉ lệ `Car` trong Bảng 4.3 tự nhiên của model là `0,51–0,69`, và tự che khuất LiDAR gây báo nhầm `lo2 Car`.
