@@ -1,0 +1,83 @@
+{
+  "group": "P3riod",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.35
+      },
+      "evidence": "batch_rule_xy: Cyclist sys_dx=+0.217, sys_dy=-0.242, sys_dxy=0.325m (n=64); quet grid LiDAR: dich (-0.40, +0.35) tang tong diem trong box 30406->45774 (+50%), xoa co L-XY; kiem anh camera ban sua om khit Car (s01f29:p33) va Cyclist (s03f49:p7); co L-Z Cyclist (+0.314m) sau sua do lan xe dap tren via he cao hon mat duong.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 3,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "batch_report.json: L-NONE tren tat ca chi so (Car n=61 base=-1.75m, dz_g=+0.079m, sxy=(+0.177,+0.032)); P2 vong 2 soi 2 box (s04f12:p9 Car OK, s01f44:p16 Cyclist chi loi le E8 nhe), khong co loi he thong ca lo.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 2,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.1416
+      },
+      "evidence": "batch_rule_yaw: cyc_opp_car8m=7/17 (41.2%); soi anh camera 3 box (s03f45:p3/pp=957, s03f45:p2/pp=277, s05f24:p9/pp=483) xac nhan 100% Cyclist quay nguoc 180 do trong khi Car dung huong; sau sua --class Cyclist --dyaw 3.14159265 (38 box), cyc_opp_car8m giam 41.2%->17.6% (L-NONE), xac minh 2 box khac (s04f59:p9, s05f24:p30) dung huong.",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size: 135 Car thu nho dong loat ~0.86x (median lwh=3.54x1.49x1.27m, in_table_4_3=0.00, 48/135 co E3); sau sua --class Car --scale 1.16 --keep-base, lwh ve 4.11x1.72x1.48m, in_table_4_3=0.53, E3 giam 48->1, tong diem LiDAR Car tang 17763->40002, L-NONE; P4 vong 3 xac minh s02f27:p9 OK, s04f07:p6 kich thuoc om tot (pts 2424->4404).",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 2,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "batch_report.json: L-NONE (Car dz_g=+0.143m, in_4_3=0.69; Cyclist dz_g=+0.026m, cyc_opp_car8m=13%); P4 vong 2 (s05f19:p33 OK, s02f33:p28 OK, s01f40:p29 E6 cay) va P1 vong 3 (s01f18:p17 OK, s04f58:p12 E6) xac nhan khong co loi ca lo, chi co loi le E6 cua model.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base: Car median_base=-1.23m (dz_g=+0.518m, 91/128 E2), Cyclist dz_g=+0.555m (40/59 E2); P1 vong 2 soi 3/3 box (s01f43:p19, s05f41:p7, s01f56:p38) deu bay ~0.5m; sau sua --dz -0.45 toan lo (192 box), E2 Car giam 91->35, diem trong box tang 40497->45884, L-NONE; P2 vong 3 (s04f47:p5 OK) va QC P4 (0/9 E2, xe that s01f43:p10 dz=+0.08m va s02f34:p11 dz=+0.04m sat mat duong).",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
