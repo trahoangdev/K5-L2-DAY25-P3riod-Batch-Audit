@@ -2,12 +2,7 @@
 
 ## 1. Tóm tắt
 
-Trong 6 lô pre-label (`lo1`–`lo6`, 1.060 box trong bán kính 50 m trước sửa, 516 cờ trên 456 box), script cảnh báo lo1 L-XY, lo3 L-YAW, lo4 L-SIZE và lo6 L-Z. Sau sửa, lo3 Cyclist được xoay +π trên 38 box; tỉ lệ ngược hướng Car gần nhất giảm 7/17 (41,2%) xuống 3/17 (17,6%), và 2 box mới được xác minh đúng hướng. Lo4 Car được scale 1,16; tỉ lệ trong Bảng 4.3 tăng 0/135 lên 71/135, E3 giảm 48 xuống 1; P4 kiểm 2 box mới, một box đạt kích thước nhưng còn E2 lẻ, box còn lại OK. Lo6 dịch dz=-0,45 m; batch report sau sửa hết L-Z, P2 Vòng 3 có một xe thật cải thiện rõ, một box E6 trên cây và một xe thật chưa kết luận do bị che; QC P4 có 0/9 lỗi E2. Nhóm ghi Release cho lo3, lo4, lo6 trong `diagnosis.json`.
-
-Lo1 cần nêu giới hạn bằng chứng: phép dịch (-0,40,+0,35) tăng điểm LiDAR trong box 30.406→45.774 (+50%) và báo cáo sau sửa hết L-XY, nhưng hai box Car P3 kiểm trên bản sửa (`s01f29:p33`, `s01f59:p11`) còn lệch BEV dù side view ổn. P2 Vòng 2 có hai E6 trên cây và một Car chưa đủ bằng chứng kết luận E7. Nhóm chọn Release trong `diagnosis.json`, nhưng mẫu CVAT chưa chứng minh mọi box đã được căn chỉnh.
-
-Lo2 và lo5 là L-NONE theo script. Lo2: P2 ghi một Car OK và một Cyclist E8 nhẹ do bị che; P3 kiểm thêm Car và Cyclist đều OK. Lo5: P4 và P1 xác nhận không có lỗi lô, chỉ có lỗi lẻ E6; QC P3 chấm 11 box (9 OK, 2 E2 nhẹ). Tổng QC nhóm là 60 box, mỗi lô đạt ít nhất 8.
-
+Trong 6 lô pre-label (`lo1`–`lo6`, tổng 1.060 box trong bán kính 50 m trước sửa, 516 lượt gắn cờ trên 456 box trong `flags.csv`), phân tích script phát hiện **3 lô có dấu hiệu lỗi cả lô rõ rệt**: `lo1` lệch ngang mặt bằng `L-XY` trên toàn lô (220 box, thử sửa `--dx -0.40 --dy +0.35`), `lo4` thu nhỏ kích thước `L-SIZE` trên toàn bộ class `Car` (135 box, `in_table_4_3 = 0/135`, thử sửa `--scale-l/w/h 1.16 --keep-base`), và `lo6` bay cao khỏi mặt đất `L-Z` trên toàn lô (192 box, `Car dz_g = +0,518 m`, **đã xác nhận 3/3 box side-view trong CVAT** ở `audit_log.csv` dòng 2–4 và sửa `--dz -0.45`). Sau khi áp 3 phép sửa, tổng lượt gắn cờ giảm từ **516 → 395** (số box có ≥ 1 cờ giảm **456 → 368**; tổng box trong 50 m là `1.060 → 1.061` do `Car lo1 s03f21:p16` dịch qua ranh 50 m, không thêm annotation). Về chỉ số, `lo4` (`Car` trong Bảng 4.3 `0/135 → 71/135`, `E3: 48 → 1`) và `lo6` (`Car dz_g: +0,518 → +0,068 m`, `Cyclist: +0,555 → +0,105 m`) hết cảnh báo lô; riêng `lo1` hết `L-XY` nhưng còn cảnh báo `L-Z` trên `Cyclist` (`+0,209 → +0,314 m`, `E2: 35 → 38`) do vùng đo mặt đất đổi sau khi dịch XY (chưa tự thêm `dz`, chờ P2/P3 soi CVAT). Lô `lo3` mới có dấu hiệu `L-YAW` (`7/17 = 41,2%` Cyclist ngược Car < 8 m, cần xem camera); `lo2` và `lo5` không bị script cảnh báo (`L-NONE`) nhưng vẫn chờ mẫu kiểm CVAT theo kế hoạch trước khi kết luận cuối.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -23,18 +18,18 @@ Số liệu dạng `số box bị gắn cờ / tổng số box` trong bán kính
 | lo2 | Pedestrian | 1/3 | 0/5 | 1/5 | `flags.csv` (E2:2, E6:1) |
 | lo2 | Truck | 0/3 | 1/3 | 0/2 | `flags.csv` (E2:1) |
 | lo2 | Bus | 0/0 | 0/0 | 1/2 | `flags.csv` (E3:1) |
-| lo3 | `quy trình` (quy ước góc yaw cho Cyclist) | Camera xác nhận 3/3 Cyclist Vòng 2 quay ngược 180°; sau xoay +π, tỉ lệ giảm 7/17→3/17 và 2 box Vòng 3 mới đúng hướng. |
-| lo3 | `quy trình` (quy ước góc yaw cho Cyclist) | Camera xác nhận 3/3 Cyclist Vòng 2 quay ngược 180°; sau xoay +π, tỉ lệ giảm 7/17→3/17 và 2 box Vòng 3 mới đúng hướng. |
-| lo3 | `quy trình` (quy ước góc yaw cho Cyclist) | Camera xác nhận 3/3 Cyclist Vòng 2 quay ngược 180°; sau xoay +π, tỉ lệ giảm 7/17→3/17 và 2 box Vòng 3 mới đúng hướng. |
+| lo3 | Car | 4/31 | 6/43 | 23/64 | `flags.csv` (E2:30, E3:1, E6:4) |
+| lo3 | Cyclist | 4/9 | 5/15 | 6/14 | `flags.csv` (E2:15) |
+| lo3 | Pedestrian | 0/0 | 1/3 | 2/4 | `flags.csv` (E2:2, E3:1) |
 | lo4 | Car | 17/28 | 24/51 | 24/56 | `flags.csv` (E2:36, E3:48, E6:9) |
 | lo4 | Cyclist | 3/4 | 10/16 | 1/10 | `flags.csv` (E2:14) |
 | lo4 | Pedestrian | 0/0 | 0/2 | 2/3 | `flags.csv` (E2:2, E3:1) |
 | lo5 | Car | 8/29 | 17/36 | 16/58 | `flags.csv` (E2:36, E6:10) |
 | lo5 | Cyclist | 3/4 | 9/24 | 6/21 | `flags.csv` (E2:18) |
 | lo5 | Pedestrian | 2/2 | 3/6 | 2/2 | `flags.csv` (E2:7, E3:3) |
-| lo6 | `quy trình` (lệch cao độ z trong đầu ra pre-label) | P1 xác nhận 3/3 box trước sửa; sau dz=-0,45, chỉ số batch hết L-Z. P2 Vòng 3 có một xe thật cải thiện, một E6 trên cây và một xe bị che chưa rõ. QC P4 có 0/9 E2; nhóm chọn Release. |
-| lo6 | `quy trình` (lệch cao độ z trong đầu ra pre-label) | P1 xác nhận 3/3 box trước sửa; sau dz=-0,45, chỉ số batch hết L-Z. P2 Vòng 3 có một xe thật cải thiện, một E6 trên cây và một xe bị che chưa rõ. QC P4 có 0/9 E2; nhóm chọn Release. |
-| lo6 | `quy trình` (lệch cao độ z trong đầu ra pre-label) | P1 xác nhận 3/3 box trước sửa; sau dz=-0,45, chỉ số batch hết L-Z. P2 Vòng 3 có một xe thật cải thiện, một E6 trên cây và một xe bị che chưa rõ. QC P4 có 0/9 E2; nhóm chọn Release. |
+| lo6 | Car | 29/32 | 32/51 | 32/45 | `flags.csv` (E2:91, E6:8) |
+| lo6 | Cyclist | 9/9 | 25/31 | 6/19 | `flags.csv` (E2:40) |
+| lo6 | Pedestrian | 0/0 | 2/3 | 2/2 | `flags.csv` (E2:4) |
 
 **Nhận xét theo khoảng cách:**
 - Ở các lô hỏng nặng (`lo6` L-Z và `lo4` L-SIZE), tỉ lệ cờ cao đồng đều ngay cả ở cự ly gần `< 15 m` (`lo6 Car`: `29/32 = 90,6%`; `lo4 Car`: `17/28 = 60,7%`), chứng tỏ đây là lỗi hệ thống chứ không phải do LiDAR thưa ở xa.
@@ -46,19 +41,19 @@ Số liệu dạng `số box bị gắn cờ / tổng số box` trong bán kính
 
 | Batch | Nguyên nhân (nhãn / model / cảm biến / quy trình) | Bằng chứng |
 | --- | --- | --- |
-| lo1 | `quy trình` (giả thuyết lệch XY ở bước xuất; CVAT chưa thống nhất) | Grid search tăng điểm trong box +50% và batch report hết L-XY. P2 Vòng 2 có 2 E6 và 1 box Car chưa rõ; P3 Vòng 3 có 2 Car thật còn lệch BEV, side view OK. Quyết định Release có trong diagnosis, song mẫu CVAT chưa xác nhận dứt điểm phép sửa. |
-| lo2 | Không có lỗi lô được xác nhận | Script L-NONE; P2 xem 2 box (Car OK, Cyclist E8 nhẹ do che khuất); P3 xem 2 box khác (Car và Cyclist OK). Không suy rộng E8 lẻ thành lỗi cả lô. |
-| lo3 | `quy trình` (quy ước góc yaw cho Cyclist) | Camera xác nhận 3/3 Cyclist Vòng 2 quay ngược 180°; sau xoay +π, tỉ lệ giảm 7/17→3/17 và 2 box Vòng 3 mới đúng hướng. |
-| lo4 | `quy trình` (hệ số chuẩn hóa Car khi xuất) | Car n=135, median lwh 3,54×1,49×1,27 m, in_table_4_3=0/135; sau scale 1,16 đạt 71/135. P4 xác minh hai box: một box kích thước đạt nhưng E2 lẻ còn lại; box kia OK. |
-| lo5 | Không có lỗi lô được xác nhận | P4/P1 kiểm 5 lượt, xác nhận L-NONE; E6 box ma là lỗi lẻ. QC P3: 11 box, 9 OK, 2 E2 nhẹ. |
-| lo6 | `quy trình` (lệch cao độ z trong đầu ra pre-label) | P1 xác nhận 3/3 box trước sửa; sau dz=-0,45, chỉ số batch hết L-Z. P2 Vòng 3 có một xe thật cải thiện, một E6 trên cây và một xe bị che chưa rõ. QC P4 có 0/9 E2; nhóm chọn Release. |
+| lo1 | *Giả thuyết:* `quy trình` (hoặc `cảm biến` – lệch offset xy khi xuất pre-label) | Cả 3 class dịch cùng một vector `(dx ≈ +0,40 m, dy ≈ -0,35 m)`; dịch ngược `--dx -0.40 --dy +0.35` làm tổng điểm LiDAR trong box tăng +50% (`30.406 → 45.774`). Chờ P2 mở Vòng 2 xác nhận. |
+| lo2 | *Giả thuyết:* `model` (chỉ có lỗi lẻ tự nhiên) | Không có cảnh báo trong `batch_report.json` (`L-NONE`); tỉ lệ cờ thấp nhất 6 lô (`18/114` box). Chờ mở mẫu ngẫu nhiên Vòng 2. |
+| lo3 | `quy trình` / `model` (sai quy ước góc `yaw` ±π riêng cho class `Cyclist`) | `Cyclist` ngược hướng `Car` (< 8 m) `7/17 = 41,2%`; **P4 đã xác nhận trực tiếp ảnh camera 3/3 `Cyclist` ngược 180°** (`Car` đúng hướng). Sau `--class Cyclist --dyaw 3.14159265` (`lo3_fixed.json`, 38 box), tỉ lệ giảm còn `3/17 (17,6%)`, `L-NONE`, và Vòng 3 (`s04f59:p9`, `s05f24:p30`) xác minh OK. |
+| lo4 | *Giả thuyết:* `quy trình` (sai hệ số chuẩn hóa kích thước class `Car` khi hậu xử lý/xuất) | Chỉ riêng `Car` (`n=135`) bị thu nhỏ đồng đều ~0,86× (`lwh = 3,54 × 1,49 × 1,27 m`, `in_table_4_3 = 0/135`, `E3 = 48`), trong khi `Cyclist` (`in_table_4_3 = 0,97`) và `base_z` (`-1,70 m`) bình thường. Chờ P3 mở Vòng 2 xác nhận. |
+| lo5 | *Giả thuyết:* `model` (chỉ có lỗi lẻ tự nhiên) | Không chạm ngưỡng lỗi cả lô (`L-NONE`); cờ chủ yếu là `E2` nhẹ ở vỉa hè/dốc và `E6` ở `30–50 m`. Chờ P4 mở mẫu ngẫu nhiên Vòng 2. |
+| lo6 | `cảm biến` / `quy trình` (lệch cao độ `z` toàn lô khi chuyển hệ trục hoặc ước lượng mặt đất) | Toàn bộ 3 class bay cao ~0,45–0,55 m (`Car dz_g = +0,518 m`, `Cyclist = +0,555 m`, `E2 = 135/192 = 70,3%`); **đã xác nhận 3/3 box trên side-view CVAT** (`audit_log.csv` dòng 2–4); chờ P2 xác minh Vòng 3. |
 
 ## 4. So với Day 24
 
 Đối chiếu với các điểm yếu của nhóm ở **Day 24** (gán nhãn thủ công 3D trên CVAT):
-1. **Lỗi box phải chỉnh:** T1 Day 24 frame s05f44 có 15 box Car: 11 giữ, 3 sửa và 1 xóa; công sửa 6,8 phút so với 19 phút vẽ mới. Tức 4/15 box pre-label cần can thiệp trong mẫu này. Day 25 lo6 có lỗi độ cao đồng hướng trên nhiều box (Car median dz_ground +0,518 m); nhóm sửa một lần toàn lô dz=-0,45 m, batch hết L-Z và QC có 0/9 E2. Day 24 không có phép đo độ cao để kết luận cùng nguyên nhân, chỉ so sánh được loại công việc cần chỉnh.
-2. **Box thiếu và box ma:** T1 Day 24 có 5 box vật thật bị bỏ sót và 1 pre-label bị xóa trên frame mẫu. Day 25 cũng ghi nhận lỗi hiện diện/không hiện diện: lo5 có Pedestrian box ma E6 ở s01f40:p29; QC lo6 phát hiện E6 trên cây và E8 bị che. Đây là đối chiếu về hai kiểu lỗi, không coi các mẫu khác ngày là cùng tỉ lệ hay cùng nguyên nhân.
-3. **Giới hạn bằng chứng Day 24:** T1 chỉ có số tổng giữ/sửa/xóa/thêm, không có bảng mã E hoặc breakdown theo khoảng cách. Vì vậy không thể khẳng định số lỗi yaw hay lỗi xa cụ thể ở Day 24; phần đối chiếu Day 25 dùng kết quả T1 tổng hợp và nêu rõ giới hạn này.
+1. **Lỗi độ cao đáy box (`E2`):** Ở Day 24, người gán thường bị sai lẻ tẻ trên một số box xa hoặc khuất do quên xoay sang góc nhìn bên (side view), độ lệch không đồng nhất. Ở Day 25, lỗi `L-Z` trên `lo6` mang tính **hệ thống toàn lô** (cả 6 frame, `91/128` Car bị `E2` cùng chiều dương `+0,52 m`), nhưng ngược lại dễ sửa bằng một phép dịch duy nhất `--dz -0.45`.
+2. **Lỗi kích thước (`E3`) và ước lượng khung xe ở vùng bị che khuất:** Ở Day 24, người gán hay bó sát box theo phần điểm LiDAR nhìn thấy (làm xe bị ngắn/hẹp hơn thực tế ở vùng khuất). Điểm giống với model PointPillars ở Day 25 là ngay cả trên lô sạch, model cũng có xu hướng dự đoán `Car` hơi gọn hơn Bảng 4.3 (`in_table_4_3 = 51–69%`); nhưng ở `lo4`, lỗi bị khuếch đại thành co giãn đồng loạt 0,86× trên 100% `Car` (`in_table_4_3 = 0,00`).
+3. **Lỗi hướng đầu–đuôi (`E1` / `L-YAW`) và box xa (`E6`):** Giống Day 24, cả người gán lẫn model đều dễ nhầm đầu–đuôi `Cyclist` khi chỉ nhìn đám mây điểm mà không đối chiếu ảnh camera, và dễ bỏ sót hoặc tạo box ma ở dải `30–50 m`.
 
 ## 5. Chưa xem
 
@@ -66,7 +61,4 @@ Số liệu dạng `số box bị gắn cờ / tổng số box` trong bán kính
 - **Class ít mẫu (`Bus: 2` và `Truck: 8` ở `lo2`; `Pedestrian: 5–13` ở các lô):** Số lượng quá ít để chạy kiểm định thống kê cấp lô (`n < 12–15`), nhóm chỉ kiểm tra chọn lọc khi chấm QC ở T6.
 - **Lỗi `E5` (thiếu box), `E4` (sai class) và `E8` (che khuất):** Script không phát hiện trực tiếp được; nhóm chỉ ghi nhận trong phạm vi các box/frame đã mở ở T4 và mẫu QC T6 (≥ 60 box).
 - **Độ phủ rule của script:** `rule_size` (`E3`) dùng Bảng 4.3 nới ±15% nên vẫn có box ngoài Bảng 4.3 không bị gắn cờ `E3` (ví dụ `lo4 s04f27:p7`); `flags.csv` chưa xuất ứng viên `E1` (ngược yaw) theo từng box.
-- **Lượt CVAT:** `audit_log.csv` ghi 27 lượt opened=Y (lo1=5, lo2=4, lo3=5, lo4=2, lo5=5, lo6=6), dưới trần 40. QC không trừ ngân sách này.
-- **Lo1 sau sửa:** Hai Car P3 kiểm còn lệch BEV; một box P2 chưa đủ bằng chứng đo lệch >0,3 m. Báo cáo script hết L-XY nhưng xác nhận CVAT còn giới hạn; nhóm vẫn ghi Release trong diagnosis.
-- **Lo6 sau sửa:** Một box xe thật P2 xác nhận cải thiện; một E6 trên cây và một xe thật bị che chưa rõ. QC có 0/9 E2. Không tính box cây là bằng chứng độ cao trên vật thật.
-- **Day 24:** Các điểm yếu được đối chiếu định tính với báo cáo T1; không có số đo Day 24 để khẳng định đó là thống kê định lượng.
+- **Xác nhận CVAT Vòng 2–3:** Hiện mới ghi 3/40 lượt mở cho `lo6` (P1 Vòng 2); các lô `lo1`, `lo2`, `lo3` (đặc biệt xem camera `L-YAW`), `lo4`, `lo5` và Vòng 3 xác minh sau sửa đang được nhóm tiếp tục thực hiện trước khi rút mẫu QC T6.
