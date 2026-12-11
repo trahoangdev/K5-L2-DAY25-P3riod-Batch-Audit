@@ -4,7 +4,7 @@ MSSV: 202603342 · vai trò P2. Nội dung quan sát mới hoàn thành sau hạ
 
 ## Phạm vi bàn giao sau khóa
 
-Theo `labkit/git_gate.py:check_after_lock`, sau tag chỉ được thêm `present.pdf`, `verdict_revised.json`, báo cáo nhóm/cá nhân. Vì vậy PR này chỉ thêm báo cáo cá nhân, không thay tệp `ket-qua/` đã khóa. CSV/patch đề xuất ở local để nhóm đối chiếu, không tự áp dụng lên bài đã khóa. Tag, diagnosis, bốn file fixed và toàn bộ `lot_sha256` được giữ nguyên.
+Theo `labkit/git_gate.py:check_after_lock`, sau tag chỉ được thêm `present.pdf`, `verdict_revised.json`, báo cáo nhóm/cá nhân. Phần bổ sung ban đầu của PR là báo cáo cá nhân; theo yêu cầu khôi phục mới nhất, PR còn đưa chín tệp `ket-qua/` đã đổi sau khóa trở lại đúng tag và bảo toàn toàn văn các bản bổ sung trong [báo cáo nhóm](group_report.md). CSV/patch P2 đề xuất ở local vẫn không áp dụng vào hồ sơ khóa. Không di chuyển tag; diagnosis trở về bản khóa, bốn file fixed và toàn bộ `lot_sha256` không đổi. Các đoạn mô tả main trước khôi phục bên dưới giữ làm lịch sử; xem cập nhật cuối báo cáo cho trạng thái phục hồi.
 
 Main tại 5029da8 đã có hai tệp thay đổi so với lock (`audit_log.csv`, `fix_log.csv`, từ cập nhật vòng 3 P3); điều này có sẵn trước PR P2 và cần P1 xử lý theo quy định mốc nộp. Không sửa mã kiểm tra để bỏ qua lỗi.
 
@@ -334,3 +334,9 @@ Gợi ý lời nói khi trình bày: “QC P2 sau hạn có 4/10 và 6/11 E6 ch�
 ## Tự kiểm cách dùng AI và phần chưa thể xác nhận
 
 AI hỗ trợ đọc repo, tính số đo và kiểm ảnh theo ngoại lệ Coach cho phép do người dùng xác nhận trong chat. Các con số được đối chiếu với CSV/JSON nguồn, hash và lệnh cost của script đã commit; ảnh/PCD, dữ liệu đăng nhập và patch thử nghiệm giữ local. Tỷ lệ QC là kết quả mẫu đã xem, không biến thành tỷ lệ toàn bộ lô hoặc tỷ lệ đúng so với Gold. Chưa có bằng chứng người khác kiểm lại toàn bộ 21 quan sát QC P2, đáp án chính thức T7 hay kết quả chất vấn T8; báo cáo này giữ rõ giới hạn đó.
+
+## Cập nhật bảo toàn hồ sơ sau khóa · 2026-12-11T18:01:22+07:00
+
+Theo yêu cầu người dùng, PR mở rộng từ báo cáo P2 sang khôi phục chín tệp `ket-qua/` đã bị sửa sau `lock-d25`. Toàn văn của cả chín bản trước khôi phục, SHA256, blob nguồn và diff được lưu ở [báo cáo nhóm](group_report.md#phụ-lục-a--nguyên-văn-chín-tệp-trước-khôi-phục), đã trích lại kiểm hash trước khi restore. Không xóa kết quả P3 hoặc ticket sửa sau khóa; các tệp làm bằng chứng T1–T6 trở lại đúng tag, báo cáo giữ các cập nhật muộn.
+
+Các mô tả main `01edd71` có 27 dòng audit và chín tệp lệch khóa ở phần trên là trạng thái trước lần khôi phục này. Trên nhánh khôi phục, audit trở lại **23/40** đúng tag; 4 dòng P3 bổ sung vẫn trong snapshot audit 27 dòng và báo cáo P3. Năm dòng P2 đề xuất và 21 quan sát QC bổ sung vẫn trong báo cáo P2. Bốn JSON fixed, QC, code, tag và các sửa code local không bị thay đổi. Không tạo hoặc di chuyển tag nộp, không tự đổi phán quyết.
