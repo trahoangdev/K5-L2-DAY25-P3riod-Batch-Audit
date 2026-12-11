@@ -22,15 +22,9 @@
   },
   {
     "lot": "lo3",
-    "flag": true,
-    "type": "L-YAW",
-    "evidence": {
-      "cyclist_opposite_car_8m": 7,
-      "cyclist_with_car_8m": 17,
-      "opposite_ratio": 0.412,
-      "note": "Dấu hiệu yaw, cần xác nhận ảnh camera trong CVAT"
-    },
-    "rule": "batch_rule_yaw"
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
   },
   {
     "lot": "lo4",

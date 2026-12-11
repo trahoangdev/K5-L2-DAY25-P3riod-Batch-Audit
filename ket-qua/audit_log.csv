@@ -9,3 +9,8 @@ lo4,s04f07,p6,Car,3,P4,Y,E2,chinh,le,Y,pp_id=156; xac minh lo4_fixed: kich thuoc
 lo4,s02f27,p9,Car,3,P4,Y,OK,,ca_lo,Y,pp_id=324; xac minh lo4_fixed: kich thuoc 4.10x1.73x1.46m (pts 376->751) om khit xe va sat mat duong (dz_g=+0.13m) -> giu ban sua
 lo5,s04f58,p12,Car,3,P1,Y,E6,chinh,le,N,pp_id=289; score=0.19; Top/Side/Front khong co cum diem xe chi co vet mat duong -> box ma loi le model khong phai loi ca lo
 lo5,s01f18,p17,Cyclist,3,P1,Y,OK,,le,N,pp_id=845; score=0.54; om dung cum diem Cyclist sat dat khong lech -> xac nhan lo5 L-NONE giu goc
+lo3,s03f45,p3,Cyclist,3,P4,Y,E1,nang,ca_lo,Y,pp_id=957; xem anh camera thay dau cuboid quay nguoc 180 do so voi dau xe may -> nghi L-YAW Cyclist
+lo3,s03f45,p2,Cyclist,3,P4,Y,E1,nang,ca_lo,Y,pp_id=277; cam08 (8.3m): xe may trang huong trai nhung dau cuboid quay phai nguoc 180 do -> xac nhan L-YAW Cyclist
+lo3,s05f24,p9,Cyclist,3,P4,Y,E1,nang,ca_lo,Y,pp_id=483; cam08 (12.7m): xe may xanh huong trai nhung dau cuboid quay phai nguoc 180 do -> sua dyaw=+3.1416 cho 38 Cyclist
+lo3,s04f59,p9,Cyclist,3,P4,Y,OK,,ca_lo,Y,pp_id=49; xac minh sau sua lo3_fixed (dyaw=+3.1416): cam06 (14.2m) dau cuboid quay dung chieu dau xe dap
+lo3,s05f24,p30,Cyclist,3,P4,Y,OK,,ca_lo,Y,pp_id=212; xac minh sau sua lo3_fixed (dyaw=+3.1416): cam08 (13.1m) dau cuboid quay dung chieu dau xe may huong phai
