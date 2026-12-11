@@ -635,3 +635,16 @@ index 0c8ee78..487c4ae 100644
  - **Đã làm:** Nhóm đã áp dụng `--class Cyclist --dyaw 3.14159265` vào `ket-qua/lo3_fixed.json` (38 box), đưa `cyc_opp_car8m` giảm từ `7/17 (41,2%) → 3/17 (17,6%)`, xóa hoàn toàn cảnh báo `L-YAW` trong `ket-qua/batch_report_sau_sua.json`, và đã xác minh 2 box Vòng 3 (`s04f59:p9`, `s05f24:p30`) đều OK.
 ````
 <!-- preserved-diff:end -->
+
+## Kết quả tự soát sau phục hồi · 2026-12-11T18:06:17+07:00
+
+- Commit kiểm tra: `45fd26b64a295ea7ca97a77229a5953b6383d15a`. `check_after_lock(HEAD)` **PASS**; so với tag chỉ còn ba báo cáo được phép thay đổi (P2, P3 và báo cáo nhóm).
+- Chín tệp khôi phục khớp byte của blob khóa; chín snapshot trước khôi phục trích từ Phụ lục A đều khớp SHA256 nguồn. Bốn JSON fixed, QC, code ngoài phạm vi và tag không đổi; đủ 60 danh tính/hash QC hợp lệ.
+- `python -m labkit --checkpoint lock`: **PASS**.
+- `python -m labkit --checkpoint submit`: **exit 1**, thông báo nguyên văn:
+
+```text
+✗ thiếu báo cáo cá nhân cho MSSV: 202603286, 202604039
+```
+
+Lệnh dừng ở kiểm tra báo cáo cá nhân, nên không coi là đã qua mọi điều kiện submit. Kiểm tra riêng thấy `ket-qua/present.pdf` chưa có. Nhóm còn cần báo cáo P1 (MSSV 202603286), P4 (202604039) và PDF năm slide; sau đó chạy lại submit. Không tạo hoặc di chuyển tag nộp khi chưa đạt. Lỗi chín tệp đổi sau khóa đã được xử lý trên nhánh PR; main chỉ nhận phục hồi khi PR được gộp.
