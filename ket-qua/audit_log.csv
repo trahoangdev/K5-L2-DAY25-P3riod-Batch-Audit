@@ -7,3 +7,5 @@ lo5,s02f33,p28,Cyclist,2,P4,Y,OK,,le,N,pp_id=861; random seed P3riod; BEV/side-v
 lo5,s01f40,p29,Pedestrian,2,P4,Y,E6,chinh,le,N,pp_id=634; box ma nhan nham cay la Pedestrian (7.0m; dz_g=+0.45m); loi le model khong phai L-Z ca lo
 lo4,s04f07,p6,Car,3,P4,Y,E2,chinh,le,Y,pp_id=156; xac minh lo4_fixed: kich thuoc sau scale 1.16 (4.71x1.83x1.49m; pts 2424->4404) om than xe tot nhung day van lo lung +0.37m (loi le E2 co san tu goc)
 lo4,s02f27,p9,Car,3,P4,Y,OK,,ca_lo,Y,pp_id=324; xac minh lo4_fixed: kich thuoc 4.10x1.73x1.46m (pts 376->751) om khit xe va sat mat duong (dz_g=+0.13m) -> giu ban sua
+lo5,s04f58,p12,Car,3,P1,Y,E6,chinh,le,N,pp_id=289; score=0.19; Top/Side/Front khong co cum diem xe chi co vet mat duong -> box ma loi le model khong phai loi ca lo
+lo5,s01f18,p17,Cyclist,3,P1,Y,OK,,le,N,pp_id=845; score=0.54; om dung cum diem Cyclist sat dat khong lech -> xac nhan lo5 L-NONE giu goc
