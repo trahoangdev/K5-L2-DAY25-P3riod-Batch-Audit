@@ -2,3 +2,6 @@ lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
 lo6,s01f43,p19,Car,2,P1,Y,E2,nang,ca_lo,Y,pp_id=996; side-view day box bay cao ~0.56m khoi mat duong va cat phan gam/banh xe -> sua dz=-0.45
 lo6,s05f41,p7,Car,2,P1,Y,E2,nang,ca_lo,Y,pp_id=500; side-view lap lai loi day box bay cao ~0.57m tren mat duong -> sua dz=-0.45
 lo6,s01f56,p38,Cyclist,2,P1,Y,E2,nang,ca_lo,Y,pp_id=388; side-view day box Cyclist bay cao khoi mat duong -> sua dz=-0.45 toan lo
+lo5,s05f19,p33,Car,2,P4,Y,OK,,le,N,pp_id=868; random seed P3riod; BEV/side-view/camera sat dat dung tam dung huong -> lo5 sach
+lo5,s02f33,p28,Cyclist,2,P4,Y,OK,,le,N,pp_id=861; random seed P3riod; BEV/side-view/camera binh thuong khong lech -> lo5 sach
+lo5,s01f40,p29,Pedestrian,2,P4,Y,E6,chinh,le,N,pp_id=634; box ma nhan nham cay la Pedestrian (7.0m; dz_g=+0.45m); loi le model khong phai L-Z ca lo
