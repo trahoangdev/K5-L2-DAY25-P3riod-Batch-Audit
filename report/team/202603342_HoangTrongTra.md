@@ -8,7 +8,7 @@ Theo `labkit/git_gate.py:check_after_lock`, sau tag chỉ được thêm `presen
 
 Main tại 5029da8 đã có hai tệp thay đổi so với lock (`audit_log.csv`, `fix_log.csv`, từ cập nhật vòng 3 P3); điều này có sẵn trước PR P2 và cần P1 xử lý theo quy định mốc nộp. Không sửa mã kiểm tra để bỏ qua lỗi.
 
-Đã đồng bộ tiếp main `01edd71`: có thêm thay đổi sau tag ở `decision.md`, `diagnosis.json`, `model_defect_report.md` và bốn ticket. `decision.md` đang ghi số lỗi chính lo2/lo3/lo4 là 1/1/4 nhưng `qc.csv` trên main vẫn ghi 0/0/0; cần đối chiếu lại. Kết quả quan sát mới P2 dưới đây là 4/10 và 6/11 lỗi chính lo3/lo4, không tự sửa dữ liệu đã khóa để khớp các con số này.
+Đã đồng bộ tiếp main `01edd71`: có thêm thay đổi sau tag ở `decision.md`, `diagnosis.json`, `model_defect_report.md` và bốn ticket. **Đính chính phép đếm trong bản đầu PR #2:** đọc đủ `qc.csv` ở cả tag và main cho số lỗi chính lo2/lo3/lo4 là **0/1/4**, không phải 0/0/0. `decision.md` ghi 1/1/4, nên phần lệch số đếm hiện xác định là lo2 (QC chỉ có một E2 nhẹ). Kết quả quan sát mới P2 dưới đây là 4/10 và 6/11 lỗi chính lo3/lo4; đó là lượt soi độc lập sau khóa, không phải số đã có tại tag. Không tự sửa dữ liệu khóa để khớp quan sát mới.
 
 ## Kết quả P2 bổ sung
 
@@ -24,7 +24,14 @@ Lo6 giữ nguyên dz=-0,45: P2 từng có 1 xe thật OK, 1 E6, 1 mẫu chưa r�
 
 ## QC P2 trên đúng nguồn frozen
 
-Đã kiểm đủ lo3 10/10 và lo4 11/11. Phương pháp: dựng trực tiếp từ JSON final đúng `lot_sha256`, xem BEV/side/front theo mét, chiếu cuboid và hướng +yaw lên camera gốc bằng calib. Đây là đọc QC độc lập bằng hình chẩn đoán local; không mô tả nhầm task CVAT lo3/lo4 gốc là bản fixed. Không thêm vào ngân sách T4. Không đổi danh sách mẫu, class, hash hoặc file fixed. Đã chuẩn bị reviewer/code/level/note ở 21 dòng P2, giữ nguyên 39 dòng nhóm khác. Main đã đánh dấu 21 dòng này P2/OK nhưng không có note; các kết luận dưới đây là quan sát P2 thực hiện sau lock, cần phân biệt với dữ liệu tại tag. Không tự sửa QC đã khóa.
+Đã kiểm đủ lo3 10/10 và lo4 11/11. Phương pháp: dựng trực tiếp từ JSON final đúng `lot_sha256`, xem BEV/side/front theo mét, chiếu cuboid và hướng +yaw lên camera gốc bằng calib. Đây là đọc QC độc lập bằng hình chẩn đoán local; không mô tả nhầm task CVAT lo3/lo4 gốc là bản fixed. Không thêm vào ngân sách T4. Không đổi danh sách mẫu, class, hash hoặc file fixed. Đã chuẩn bị reviewer/code/level/note ở 21 dòng P2, giữ nguyên 39 dòng nhóm khác. **Đính chính bản đầu:** main/tag ghi vai P2 cho 21 dòng này nhưng có 14 OK và 7 dòng E2/E6, tất cả thiếu note; không phải 21 OK. Các kết luận dưới đây là quan sát sau lock, cần phân biệt với dữ liệu tại tag. Không tự sửa QC đã khóa.
+
+| Nguồn QC | lo3 | lo4 |
+|---|---|---|
+| Tag và main hiện tại | 8 OK, 1 E2 nhẹ, 1 E6 chính | 6 OK, 2 E6 chính, 2 E2 chính, 1 E2 nhẹ |
+| P2 soi bổ sung sau khóa | 4 OK, 4 E6 chính, 2 E8 nhẹ | 2 OK, 6 E6 chính, 3 E8 nhẹ |
+
+Hai lượt khác mã/mức ở 12/21 dòng. Đây là bất đồng quan sát cần đối chiếu lại, không mặc định lượt soi sau là Gold. Bản đề xuất có note cho đủ 21 dòng; mọi danh tính/hash giữ nguyên.
 
 | Lô | n | OK | E6 chinh | E8 nhe | nang |
 |---|---:|---:|---:|---:|---:|
@@ -264,3 +271,66 @@ s05f44,7662,Cyclist,-28.9,-18.69,-0.9,1.65,0.77,1.5,0.1745,1
 ## Bài học kiểm tra
 
 Score cao vẫn có box thiếu chiều dài; số điểm tăng không chứng minh vật thể có thật. Hướng yaw phải so đầu–đuôi camera, không chỉ PCA. QC phải xem đúng JSON final và hash; E6 lẻ/model không tự động đồng nghĩa lỗi cả lô. T1 cost không tính occluded và một snapshot mới sửa 10 box chưa chứng minh recall hoặc chi phí nhãn hoàn chỉnh. Các ca chưa rõ giữ nguyên trạng thái, không điền OK để đủ số lượng.
+
+## Đối chiếu phần việc P2 và giới hạn hoàn thành
+
+Bổ sung ngày 11/12/2026 (GMT+7), sau khi pull main `01edd71`. PR #2 vẫn mở tại lần kiểm tra này, chưa được gộp. Các mục mới dưới đây là báo cáo sau khóa; không dựng lại một phiếu được điền trước T7 và không nhận là đã đối chiếu đáp án Coach khi chưa có đáp án chính thức trong đầu vào.
+
+| Phần | Việc P2 đã có bằng chứng | Trạng thái và bàn giao |
+|---|---|---|
+| T1 | Frame s05f44, kiểm 10 box đầu, Save job #58, xuất snapshot thật và chạy ba cost | Có số liệu và ba CSV trong báo cáo này; `prelabel_report.md` tại tag vẫn thiếu hai phép đo sau sửa, không tự ghi đè |
+| T2–T3 | Đọc/đối chiếu script và báo cáo sáu lô, phân biệt cờ với quan sát; bản script/ngưỡng nhóm đã khóa giữ nguyên | Nêu số đo và giới hạn ở nội dung Slide 3 bên dưới; các thử nghiệm P2 local không được gọi là mã đã khóa của nhóm |
+| T4 vòng 1 | Phân tích lo3 L-YAW, lo4 L-SIZE và chuẩn bị ứng viên cho P3 | Việc mở/sửa/xác minh do các vai ghi trong audit; không đổi người thực hiện thành P2 |
+| T4 vòng 2 | Năm quan sát ban đầu lo1/lo2; năm mẫu bổ sung của P1 được nêu riêng | Cộng ba quan sát vòng 3 lo6 thì P2 có 8 dòng trên main, 13 nếu tính đề xuất bổ sung. Tổng nhóm tương ứng main 27/40, đề xuất 32/40, tag lock 23/40. Hai ca lo1 vòng 3 của P3 còn nghi lệch BEV |
+| T4 vòng 3 | Lo6: một Car cải thiện, một E6 cây, một Car chưa rõ E2; đối chiếu QC P4 | Giữ nguyên lịch sử chưa rõ; không nói P2 tự xác minh được hai xe thật đạt |
+| T5–T6 | Bàn giao số liệu/cờ, kiểm nguồn và hash; xem 21 box QC lo3/lo4 | Quan sát thực có bảng chi tiết; khác một số dòng OK trên QC khóa. Không nhập ngược vào QC đã khóa |
+| T7–T8 | Phiếu tự đối chiếu, nội dung Slide 3, hai câu chất vấn và ba câu exit ticket | Sẵn sàng bàn giao P1/P4; chưa có đáp án Coach hoặc biên bản hỏi–đáp để tuyên bố hoàn tất đối chiếu chính thức. Slide chung `present.pdf` do P4 ghép; P2 cung cấp nội dung, không nhận là đã xuất PDF |
+
+Các chỉnh sửa code local chưa commit (`scripts/prelabel.py`, `tests/test_cvat_io.py`) không thuộc phần bổ sung sau khóa này. Không đưa chúng vào PR, không sửa gate, không tạo hoặc di chuyển tag nộp thay P1.
+
+## Phiếu cá nhân · tự đối chiếu sau khóa
+
+| Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
+|---|---|---|---|
+| T1 · s05f44 | Pre-label giúp thao tác nhanh nhưng lần sửa này mới phủ 10/15 box | pp2 score 0,9329 vẫn thiếu chiều dài; pp4 cần occluded; cost 0,5, đối chiếu v1 còn 6,8 | Chưa kiểm 5 box còn lại và chưa vẽ đủ vật thể bị bỏ sót toàn frame; không dùng 96,7% làm hiệu quả nhãn hoàn chỉnh |
+| Vòng 1 · lo3, lo4 | Có dấu hiệu L-YAW Cyclist và L-SIZE Car cần người xem xác nhận | lo3 ngược Car gần 7/17; lo4 Car trung vị 3,54×1,486×1,274 m và 0/135 nằm trong Bảng 4.3 | Cần camera cho đầu–đuôi, side/BEV cho kích thước; số liệu một mình chưa xác nhận lỗi thật |
+| Vòng 2 · lo1, lo2 | Lo1 có hai vật thật hỗ trợ dịch XY nhưng chưa đủ chứng minh toàn lô đã tốt; lo2 chưa thấy lệch hệ thống ở các mẫu P2 | pp823 và pp72 tăng điểm trong box 158→448, 200→925 sau dịch; pp46 là E6. Lo2 p22 Car yaw đúng, W=2,12 m là E3 nhẹ; p12 Cyclist OK | Giữ quan ngại hai Car lo1 của P3; không dùng E6 hoặc số điểm tăng để chứng nhận phép sửa |
+| Vòng 3 · lo6 | Một mẫu P2 rõ ràng ủng hộ dz=-0,45; hai mẫu khác không đủ làm hai lần pass | s04f47:p5 đáy proxy +0,490→+0,040 m; s03f57:p23 là cây; s02f34:p29 bị che, proxy +0,349 m chưa xác định lỗi thật | Đối chiếu hai Car thật trong QC P4 (+0,04/+0,08 m, 0/9 E2); không viết lại mẫu chưa rõ thành OK |
+| Cảnh báo script tôi cho là nhầm khi diễn giải thành lỗi của vật thật | E2 trên một box Cyclist cây không phải bằng chứng người/xe bay cao | lo6 s03f57:p23 có residual +0,399 m sau sửa nhưng cam08 là bụi cây; lỗi chính cần ghi là E6 | Phải xác nhận đối tượng có thật và nền cục bộ trước khi gọi L-Z; giữ cờ máy riêng với kết luận quan sát |
+| Box định giữ nhưng xem kỹ phải sửa | T1 pp4 có hình học hợp lý nhưng sai thuộc tính che khuất | Camera cam03 thấy cọc phân làn che xe, occluded ban đầu false; đã Save true | Cost không tính thuộc tính này, nên 2 box thao tác sửa chỉ thành 1 edited trong script |
+
+Điều tôi còn phân vân sau tự đối chiếu: lo1 đã tăng tổng điểm 30.406→45.774 nhưng vẫn còn cờ L-Z Cyclist +0,314 m và hai Car vòng 3 của P3 nghi lệch BEV. Đây là bất đồng bằng chứng cần trình bày, chưa phải lỗi nhầm đã được Coach phân xử. Tôi không thêm dz hoặc thay bản fixed để làm hết cờ sau khi dữ liệu đã khóa.
+
+## Nội dung P2 bàn giao cho Slide 3
+
+**Thông điệp:** cờ cấp box, cảnh báo cấp lô và lỗi đã xác nhận là ba kết quả khác nhau. Các số dưới lấy từ `batch_report.json`, `batch_report_sau_sua.json`, `script_note.md`, `fix_log.csv` và quan sát ghi trong báo cáo này; không phải đáp án cài lỗi của Coach.
+
+| Quy tắc / dấu hiệu | Số liệu cụ thể | Kết luận được phép và giới hạn |
+|---|---|---|
+| L-XY lo1 | Cyclist sys_dxy=0,325 m; dịch (-0,40,+0,35) làm tổng điểm 30.406→45.774 | Cảnh báo L-XY được gỡ, hai mẫu P2 cải thiện; chưa chứng minh mọi xe đúng. Cờ L-Z sau sửa vẫn còn +0,314 m, P3 còn nghi hai Car lệch BEV |
+| L-YAW lo3 | Cyclist ngược Car gần: 7/17→3/17 sau +π cho 38 box; hai Cyclist QC P2 đúng đầu–đuôi | Hỗ trợ giữ phép sửa yaw trên mẫu đã xem. Xe hai chiều tự nhiên có thể ngược Car gần, cần camera; không coi giảm tỷ lệ là tự chứng minh cả lô đúng |
+| L-SIZE lo4 | Car trung vị trước sửa 3,54×1,486×1,274 m; scale 1,16 giữ đáy; tỷ lệ trong Bảng 4.3 từ 0/135 lên 71/135 | Script sau sửa L-NONE không đồng nghĩa 135/135 đạt kích thước. `rule_size` dùng cận Bảng 4.3 nới 15%, còn tỷ lệ `in_table` dùng cận gốc |
+| L-Z lo6 | Trung vị residual gốc Car +0,518 m, Cyclist +0,555 m; P1 thấy 3/3 box bay cao; sửa dz=-0,45 | Một Car P2 +0,490→+0,040 m và hai Car QC P4 độc lập sát đường. Box cây và nền bị che không được tính như mẫu xe thật xác minh |
+| Dấu hiệu dễ báo nhầm | Lo2 Car median offset thô +0,554 m; hai nửa x+ / x- là +1,545 / -1,191 m | Theo `script_note.md`, tự che khuất LiDAR làm offset hai phía ngược dấu; dùng khử hướng tâm, không chỉ một median thô |
+| Script bỏ sót | T1 pp4 E8; pre-label T1 chỉ có Car trong khi camera còn xe tải; score pp2=0,9329 vẫn phải sửa | Script không kiểm occluded hoặc vật thể chưa có box; không lấy score cao thay quan sát |
+
+Gợi ý lời nói khi trình bày: “QC P2 sau hạn có 4/10 và 6/11 E6 chính ở lo3/lo4. Đây là box nhận nhầm cây/rào/tường/nền, cần phân biệt với lỗi yaw hoặc scale cả lô. Tôi giữ nguyên số liệu khóa và nêu kết quả kiểm thêm trong báo cáo; chưa có đáp án Coach để gọi tỷ lệ phát hiện đúng.”
+
+## Hai câu chất vấn có số · chuẩn bị cho T8
+
+Đây là câu hỏi chuẩn bị, chưa phải biên bản một cuộc phản biện đã diễn ra.
+
+1. **Lo1:** tổng điểm trong box tăng 30.406→45.774 sau dịch XY, nhưng `batch_report_sau_sua.json` còn L-Z Cyclist +0,314 m, và `fix_log.csv` ghi P3 thấy hai Car vòng 3 còn lệch BEV. Bằng chứng nào đủ cho quyết định Release; đã có hai vật thật mới xác minh cải thiện rõ chưa? Phần P2 trả lời được: pp823/pp72 cải thiện, pp46 là cây; chưa giải quyết hai quan ngại của P3, không thêm dz chỉ để hết cờ.
+2. **Lo4:** tỷ lệ Car nằm trong Bảng 4.3 tăng 0/135→71/135, còn 64/135 ngoài cận gốc, trong khi script sau sửa L-NONE. Vì sao hai số này không mâu thuẫn, và dùng QC nào để phân biệt size cả lô với E6 model? Phần P2 trả lời được: trung vị/tỷ lệ là tiêu chí cấp lô, `rule_size` còn có dung sai 15%; QC sau khóa P2 có 6/11 E6, không phải sáu xe thật sai size. Không kết luận L-NONE nghĩa là không còn lỗi lẻ.
+
+## Exit ticket
+
+1. **Lỗi cả lô khác lỗi một box thế nào?** Một E6 như lo6 s03f57:p23 chỉ cho biết nhãn người/xe tại bụi cây sai. L-Z cấp lô cần cùng class đủ mẫu lệch độ cao có hệ thống và được kiểm trên vật thật. Ví dụ dữ liệu gốc lo6 có Car n=128, trung vị đáy trừ ground +0,518 m; Cyclist n=59, +0,555 m, vượt ngưỡng batch 0,25 m với n≥12. P1 ghi 3/3 box bay cao khoảng 0,5 m. Số đo cộng với quan sát hỗ trợ L-Z; một residual trên cây hoặc nền sai không đủ.
+
+2. **Sau sửa, bằng chứng nào để giữ hay hoàn tác?** So chỉ số trước/sau cùng phạm vi và xem box mới không dùng để ước lượng tham số. Lo6 dz=-0,45 làm Car P2 s04f47:p5 từ +0,490 xuống +0,040 m; hai Car khác trong QC P4 sát nền +0,04/+0,08 m, QC P4 0/9 E2. Đó là bằng chứng ủng hộ giữ, có giới hạn mẫu; Cyclist cây và Car P2 bị che không thành hai pass. Nếu chỉ số hoặc hình học trên vật thật mới xấu hơn, khi còn ở giai đoạn sửa phải hoàn tác và ghi lý do. Sau lock, giữ geometry/tag; nếu cần đổi quyết định thì bàn giao bằng chứng cho nhóm ghi `verdict_revised.json`, có `root_cause` hợp lệ cho Hold/Rework, không sửa diagnosis đã khóa.
+
+3. **Nếu sau sửa chỉ còn 7 box đủ điều kiện QC?** Kiểm hết 7 box thật, không nhân bản để đủ 8; chọn **Hold**. Ghi `qc_shortfall` giải thích chỉ có 7 box đủ điều kiện vào mục lô trong `diagnosis.json`, kèm `root_cause` theo bằng chứng, trước mốc lock; `qc.csv` ghi đúng bảy lần xem. `decision.md` ghi seed, số mẫu và lý do Hold. Mục tiêu QC toàn nhóm vẫn áp dụng theo số box đủ điều kiện; thiếu của một lô không được che bằng tám dòng trùng. Lô cấu trúc thiếu mẫu đã khóa phải giữ Hold, không đổi thành Release trong revision; nếu phát hiện thiếu thông tin sau lock thì báo P1/Coach, không tự sửa lại tệp/tag đã khóa.
+
+## Tự kiểm cách dùng AI và phần chưa thể xác nhận
+
+AI hỗ trợ đọc repo, tính số đo và kiểm ảnh theo ngoại lệ Coach cho phép do người dùng xác nhận trong chat. Các con số được đối chiếu với CSV/JSON nguồn, hash và lệnh cost của script đã commit; ảnh/PCD, dữ liệu đăng nhập và patch thử nghiệm giữ local. Tỷ lệ QC là kết quả mẫu đã xem, không biến thành tỷ lệ toàn bộ lô hoặc tỷ lệ đúng so với Gold. Chưa có bằng chứng người khác kiểm lại toàn bộ 21 quan sát QC P2, đáp án chính thức T7 hay kết quả chất vấn T8; báo cáo này giữ rõ giới hạn đó.
