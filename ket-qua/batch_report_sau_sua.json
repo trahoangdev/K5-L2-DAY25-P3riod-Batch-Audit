@@ -1,0 +1,53 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_car": -1.622,
+      "n_car": 142,
+      "median_dz_ground_car": 0.077,
+      "median_base_cyclist": -1.183,
+      "n_cyclist": 69,
+      "median_dz_ground_cyclist": 0.314,
+      "ref_cyclist": -1.56
+    },
+    "rule": "batch_rule_base"
+  },
+  {
+    "lot": "lo2",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-YAW",
+    "evidence": {
+      "cyclist_opposite_car_8m": 7,
+      "cyclist_with_car_8m": 17,
+      "opposite_ratio": 0.412,
+      "note": "Dấu hiệu yaw, cần xác nhận ảnh camera trong CVAT"
+    },
+    "rule": "batch_rule_yaw"
+  },
+  {
+    "lot": "lo4",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo5",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo6",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  }
+]

@@ -1,1 +1,4 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,toan_lo,ALL,dx_dy,"-0.40,+0.35",L-XY dich ngang toan lo (grid LiDAR: Car +45% diem; Cyclist +73% diem; sys_dxy=0.325m),220,"Cyclist sys_dxy=0.325m; tong 30406 diem trong box","L-XY het canh bao; tong 45774 diem trong box",cho_xac_minh_vong3
+lo4,theo_class,Car,scale_lwh_keep_base,"1.16,1.16,1.16",L-SIZE Car bi thu nho dong loat (~0.86x so voi trung vi 4 lo sach),135,"Car lwh=(3.54,1.49,1.27)m; in_4_3=0.00","Car lwh=(4.11,1.72,1.48)m; in_4_3=0.53; base=-1.70m; L-NONE",cho_xac_minh_vong3
+lo6,toan_lo,ALL,dz,-0.45,L-Z toan lo bay cao hon mat dat ~0.45-0.52m,192,"Car dz_g=+0.518m (base -1.23); Cyclist dz_g=+0.555m (base -0.89)","Car base=-1.68m; Cyclist base=-1.34m; L-NONE",cho_xac_minh_vong3
